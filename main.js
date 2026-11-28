@@ -5060,8 +5060,6 @@ class EditorApp {
 
     this.settingsController.initEditorSettingsUI();
 
-    this.initWelcomeNotice();
-
     this.initResponsiveViewport();
 
     // 선택 callback 먼저
@@ -5225,26 +5223,7 @@ class EditorApp {
   }
 
   openWelcomeNotice() {
-    const overlay = document.getElementById("editor-welcome-overlay");
-
-    const continueButton = document.getElementById("editor-welcome-continue");
-
-    const neverInput = document.getElementById("editor-welcome-never");
-
-    if (!overlay || !continueButton || !neverInput) {
-      return false;
-    }
-
-    const preferenceKey = "adofai-editor-hide-welcome-v1";
-
-    neverInput.checked = this.readEditorPreference(preferenceKey, "0") === "1";
-
-    continueButton.onclick = () => {
-      this.writeEditorPreference(preferenceKey, neverInput.checked ? "1" : "0");
-      overlay.hidden = true;
-    };
-
-    overlay.hidden = false;
+    window.dispatchEvent(new Event("adofai:open-welcome"));
     return true;
   }
 
