@@ -37,7 +37,7 @@ export class EditorSettingsController {
       !offsetInput ||
       !openWelcomeButton ||
       !clearCacheButton ||
-      !this.editorInfoElement
+      !editorInfoElement
     ) {
       throw new Error("editor settings UI element not found");
     }
