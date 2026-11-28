@@ -22,15 +22,9 @@ export class EditorSettingsController {
     const openWelcomeButton = document.getElementById(
       "editor-open-welcome-button",
     );
-    const openLogsButton = document.getElementById("editor-open-logs-button");
     const clearCacheButton = document.getElementById(
       "editor-clear-cache-button",
     );
-    const logOverlay = document.getElementById("editor-log-overlay");
-    const logSheet = document.getElementById("editor-log-sheet");
-    const logCloseButton = document.getElementById("editor-log-close");
-    const logCopyButton = document.getElementById("editor-log-copy");
-    const logClearButton = document.getElementById("editor-log-clear");
     const editorInfoElement = document.getElementById("editor-info");
 
     if (
@@ -42,14 +36,8 @@ export class EditorSettingsController {
       !infoInput ||
       !offsetInput ||
       !openWelcomeButton ||
-      !openLogsButton ||
       !clearCacheButton ||
-      !logOverlay ||
-      !logSheet ||
-      !logCloseButton ||
-      !logCopyButton ||
-      !logClearButton ||
-      !editorInfoElement
+      !this.editorInfoElement
     ) {
       throw new Error("editor settings UI element not found");
     }
@@ -92,16 +80,7 @@ export class EditorSettingsController {
     });
 
     window.addEventListener("keydown", (e) => {
-      if (e.key !== "Escape") {
-        return;
-      }
-
-      if (!logOverlay.hidden) {
-        app.closeDebugLogs();
-        return;
-      }
-
-      if (!overlay.hidden) {
+      if (e.key === "Escape" && !overlay.hidden) {
         overlay.hidden = true;
       }
     });
@@ -143,45 +122,10 @@ export class EditorSettingsController {
       app.openWelcomeNotice();
     });
 
-    openLogsButton.addEventListener("click", () => {
-      app.openDebugLogs();
-    });
-
     clearCacheButton.addEventListener("click", async () => {
       await app.clearAllEditorCache();
     });
 
-    logCloseButton.addEventListener("click", () => {
-      app.closeDebugLogs();
-    });
-
-    logOverlay.addEventListener("pointerdown", (e) => {
-      if (e.target === logOverlay) {
-        app.closeDebugLogs();
-      }
-    });
-
-    logSheet.addEventListener("pointerdown", (e) => {
-      e.stopPropagation();
-    });
-
-    logCopyButton.addEventListener("click", async () => {
-      await app.copyDebugLogs();
-    });
-
-    logClearButton.addEventListener("click", () => {
-      app.logger.clear();
-      app.refreshDebugLogView();
-      app.showToast("Debug logs cleared.", "success");
-    });
-
-    app.logUnsubscribe = app.logger.subscribe(() => {
-      if (!logOverlay.hidden) {
-        app.refreshDebugLogView();
-      }
-    });
-
-    app.refreshDebugLogView();
     this.editorSettingsInitialized = true;
     app.editorSettingsInitialized = true;
     return true;
